@@ -1,26 +1,842 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ═══════════════════════════════════════════════════════════════════════════
+   🏸 JONES BADMINTON CLUB - THE PRO COURT AESTHETIC
+   ═══════════════════════════════════════════════════════════════════════════
+   Design inspired by professional BWF tournament courts:
+   - Deep Navy backgrounds (the dark arena)
+   - Emerald/Teal green accents (the court surface)
+   - Neon Volt/Lime CTAs (the shuttlecock - high visibility)
+   - Clean, cool typography
+   EST 2022 — League of Smashers
+   ═══════════════════════════════════════════════════════════════════════════ */
 
+/* ──────────────────────────────────────────────────────────────────────────
+   CUSTOM VARIANTS
+   ────────────────────────────────────────────────────────────────────────── */
+@custom-variant dark (&:is(.dark *));
+
+/* ──────────────────────────────────────────────────────────────────────────
+   THEME CONFIGURATION - PRO COURT PALETTE
+   ────────────────────────────────────────────────────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* The Arena - Deep Navy Background */
+  --color-navy-950: #020617;
+  --color-navy-900: #0f172a;
+  --color-navy-800: #1e293b;
+  --color-navy-700: #334155;
+  --color-navy-600: #475569;
+  
+  /* Arena Deep - Sidebar & Cards Background */
+  --color-arena-deep: #0a1120;
+  --color-arena-abyss: #050a14;
+  
+  /* The Court - Emerald/Teal Green */
+  --color-court-50: #ecfdf5;
+  --color-court-100: #d1fae5;
+  --color-court-200: #a7f3d0;
+  --color-court-300: #6ee7b7;
+  --color-court-400: #34d399;
+  --color-court-500: #10b981;
+  --color-court-600: #059669;
+  --color-court-700: #047857;
+  --color-court-800: #065f46;
+  --color-court-900: #064e3b;
+  
+  /* The Shuttle - Neon Volt/Lime (CTA) */
+  --color-volt-50: #f7fee7;
+  --color-volt-100: #ecfccb;
+  --color-volt-200: #d9f99d;
+  --color-volt-300: #bef264;
+  --color-volt-400: #a3e635;
+  --color-volt-500: #84cc16;
+  --color-volt-600: #65a30d;
+  --color-volt-700: #4d7c0f;
+  
+  /* Semantic Colors */
+  --color-background: #0f172a;
+  --color-foreground: #e2e8f0;
+  
+  --color-card: rgba(30, 41, 59, 0.6);
+  --color-card-foreground: #f1f5f9;
+  
+  --color-popover: rgba(15, 23, 42, 0.95);
+  --color-popover-foreground: #f1f5f9;
+  
+  --color-primary: #a3e635;
+  --color-primary-foreground: #0f172a;
+  
+  --color-secondary: #10b981;
+  --color-secondary-foreground: #ffffff;
+  
+  --color-muted: #1e293b;
+  --color-muted-foreground: #94a3b8;
+  
+  --color-accent: rgba(16, 185, 129, 0.15);
+  --color-accent-foreground: #10b981;
+  
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+  
+  --color-success: #10b981;
+  --color-success-foreground: #ffffff;
+  
+  --color-warning: #f59e0b;
+  --color-warning-foreground: #0f172a;
+  
+  --color-border: rgba(148, 163, 184, 0.15);
+  --color-input: rgba(30, 41, 59, 0.8);
+  --color-ring: rgba(163, 230, 53, 0.5);
+  
+  /* Chart Colors */
+  --color-chart-1: #a3e635;
+  --color-chart-2: #10b981;
+  --color-chart-3: #06b6d4;
+  --color-chart-4: #3b82f6;
+  --color-chart-5: #8b5cf6;
+  
+  /* Sidebar */
+  --color-sidebar: rgba(15, 23, 42, 0.95);
+  --color-sidebar-foreground: #e2e8f0;
+  --color-sidebar-primary: #a3e635;
+  --color-sidebar-primary-foreground: #0f172a;
+  --color-sidebar-accent: rgba(16, 185, 129, 0.15);
+  --color-sidebar-accent-foreground: #10b981;
+  --color-sidebar-border: rgba(148, 163, 184, 0.1);
+  --color-sidebar-ring: rgba(163, 230, 53, 0.5);
+  
+  /* Border Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  
+  /* Font Stack */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-oswald), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ──────────────────────────────────────────────────────────────────────────
+   BASE LAYER - PRO COURT DEFAULTS
+   ────────────────────────────────────────────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    @apply border-border;
+  }
+  
+  html {
+    @apply scroll-smooth;
+    color-scheme: dark;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    min-height: 100vh;
+  }
+  
+  /* Athletic Headings */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+    font-family: var(--font-display);
+    color: #f8fafc;
+  }
+  
+  h1 {
+    @apply text-4xl uppercase tracking-wider;
+    letter-spacing: 0.05em;
+  }
+  
+  h2 {
+    @apply text-3xl uppercase tracking-wide;
+    letter-spacing: 0.03em;
+  }
+  
+  h3 {
+    @apply text-2xl;
+  }
+  
+  /* Selection styling - Volt green */
+  ::selection {
+    background: rgba(163, 230, 53, 0.3);
+    color: #f8fafc;
+  }
+  
+  /* Focus visible styling */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+  
+  /* Cursor styles for interactive elements */
+  button,
+  a,
+  [role="button"],
+  input[type="checkbox"],
+  input[type="radio"],
+  select,
+  textarea {
+    @apply cursor-pointer;
+  }
+  
+  /* Disabled elements should show not-allowed cursor */
+  button:disabled,
+  [role="button"][aria-disabled="true"],
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    @apply cursor-not-allowed;
+  }
+  
+  /* Smooth scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #0f172a;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 9999px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #10b981;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ──────────────────────────────────────────────────────────────────────────
+   COURT BACKGROUND - SUBTLE LINE PATTERN
+   ────────────────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .court-bg {
+    background-color: #0f172a;
+    background-image: 
+      /* Horizontal court lines */
+      linear-gradient(0deg, transparent 49.5%, rgba(255,255,255,0.03) 49.5%, rgba(255,255,255,0.03) 50.5%, transparent 50.5%),
+      /* Vertical court lines */
+      linear-gradient(90deg, transparent 49.5%, rgba(255,255,255,0.03) 49.5%, rgba(255,255,255,0.03) 50.5%, transparent 50.5%),
+      /* Center line - brighter */
+      linear-gradient(0deg, transparent 49.8%, rgba(16, 185, 129, 0.1) 49.8%, rgba(16, 185, 129, 0.1) 50.2%, transparent 50.2%);
+    background-size: 80px 80px, 80px 80px, 100% 100%;
+  }
+  
+  .arena-gradient {
+    background: linear-gradient(180deg, #0f172a 0%, #020617 100%);
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   CONTAINER - CENTERED LAYOUT
+   ────────────────────────────────────────────────────────────────────────── */
+@layer components {
+  /* Grain texture overlay effect */
+  .grain-texture {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .grain-texture::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='5' result='noise' seed='2'/%3E%3CfeColorMatrix in='noise' type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' fill='%23ffffff' filter='url(%23noiseFilter)' opacity='0.025'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    animation: grain 8s steps(10) infinite;
+  }
+
+  @keyframes grain {
+    0% { opacity: 0.025; }
+    50% { opacity: 0.03; }
+    100% { opacity: 0.025; }
+  }
+
+  .container {
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      max-width: 100%;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .container {
+      max-width: 100%;
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      max-width: 1024px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 2.5rem;
+      padding-right: 2.5rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .container {
+      max-width: 1280px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 3rem;
+      padding-right: 3rem;
+    }
+  }
+
+  @media (min-width: 1536px) {
+    .container {
+      max-width: 1536px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 4rem;
+      padding-right: 4rem;
+    }
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   GLASS CARDS - SLATE WITH EMERALD BORDER
+   ────────────────────────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Primary Glass Card */
+  .glass-card {
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+  
+  /* Highlighted Glass Card */
+  .glass-card-highlight {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(163, 230, 53, 0.3);
+    border-radius: 0.75rem;
+    box-shadow: 
+      0 4px 20px rgba(0, 0, 0, 0.3),
+      0 0 20px rgba(163, 230, 53, 0.05);
+  }
+  
+  /* Interactive Glass Card */
+  .glass-card-interactive {
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+  }
+  
+  .glass-card-interactive:hover {
+    background: rgba(30, 41, 59, 0.75);
+    border-color: rgba(16, 185, 129, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   BUTTON VARIANTS
+   ────────────────────────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Primary CTA - Neon Volt (The Shuttle) */
+  .btn-volt {
+    background: #a3e635;
+    color: #0f172a;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.2s ease;
+    border: none;
+  }
+  
+  .btn-volt:hover {
+    background: #bef264;
+    box-shadow: 
+      0 0 20px rgba(163, 230, 53, 0.4),
+      0 10px 25px rgba(163, 230, 53, 0.2);
+    transform: translateY(-1px);
+  }
+  
+  .btn-volt:active {
+    transform: scale(0.98) translateY(0);
+  }
+  
+  /* Secondary - Emerald (The Court) */
+  .btn-court {
+    background: #10b981;
+    color: #ffffff;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.2s ease;
+  }
+  
+  .btn-court:hover {
+    background: #059669;
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.2);
+  }
+  
+  /* Ghost - Emerald Outline */
+  .btn-ghost-court {
+    background: transparent;
+    border: 2px solid rgba(16, 185, 129, 0.6);
+    color: #10b981;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+  
+  .btn-ghost-court:hover {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: #10b981;
+  }
+  
+  /* Ghost - White Outline */
+  .btn-ghost-white {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    color: #f1f5f9;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+  
+  .btn-ghost-white:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   TYPOGRAPHY UTILITIES
+   ────────────────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  
+  .text-athletic {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    font-family: var(--font-display);
+  }
+  
+  /* Gradient text - Court to Volt */
+  .text-gradient-court {
+    background: linear-gradient(135deg, #10b981, #a3e635);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  
+  /* Volt glow text */
+  .text-glow-volt {
+    color: #a3e635;
+    text-shadow: 
+      0 0 10px rgba(163, 230, 53, 0.5),
+      0 0 20px rgba(163, 230, 53, 0.3);
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   NAVBAR STYLES
+   ────────────────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .navbar-pro {
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(16, 185, 129, 0.15);
+  }
+  
+  .nav-link {
+    color: #94a3b8;
+    font-weight: 500;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: color 0.2s ease;
+    padding: 0.5rem 0;
+    position: relative;
+  }
+  
+  .nav-link:hover {
+    color: #f1f5f9;
+  }
+  
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #10b981;
+    transition: width 0.2s ease;
+  }
+  
+  .nav-link:hover::after {
+    width: 100%;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   BADGE VARIANTS
+   ────────────────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .badge-volt {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(163, 230, 53, 0.15);
+    color: #a3e635;
+    border: 1px solid rgba(163, 230, 53, 0.3);
+  }
+  
+  .badge-court {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+  }
+  
+  .badge-live {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(163, 230, 53, 0.15);
+    color: #a3e635;
+    border: 1px solid rgba(163, 230, 53, 0.3);
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   FORM ELEMENTS
+   ────────────────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .input-pro {
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    width: 100%;
+    color: #f1f5f9;
+    transition: all 0.2s ease;
+  }
+  
+  .input-pro::placeholder {
+    color: #64748b;
+  }
+  
+  .input-pro:focus {
+    outline: none;
+    border-color: rgba(16, 185, 129, 0.6);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   STAT DISPLAY
+   ────────────────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .stat-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #f8fafc;
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  
+  @media (min-width: 768px) {
+    .stat-value {
+      font-size: 3.5rem;
+    }
+  }
+  
+  .stat-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #64748b;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   LIVE INDICATOR
+   ────────────────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .live-dot {
+    position: relative;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 9999px;
+    background: #a3e635;
+  }
+  
+  .live-dot::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: #a3e635;
+    animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  
+  .live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #a3e635;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   SIDEBAR STYLES
+   ────────────────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .sidebar-pro {
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-right: 1px solid rgba(16, 185, 129, 0.1);
+  }
+  
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    color: #94a3b8;
+    transition: all 0.2s ease;
+  }
+  
+  .sidebar-item:hover {
+    background: rgba(16, 185, 129, 0.1);
+    color: #f1f5f9;
+  }
+  
+  .sidebar-item-active {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background: rgba(163, 230, 53, 0.15);
+    color: #a3e635;
+    border-left: 3px solid #a3e635;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   TABLE STYLING
+   ────────────────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .table-pro {
+    width: 100%;
+    text-align: left;
+  }
+  
+  .table-pro thead {
+    border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+  }
+  
+  .table-pro th {
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #64748b;
+    font-weight: 600;
+  }
+  
+  .table-pro td {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  }
+  
+  .table-pro tbody tr {
+    transition: background 0.15s ease;
+  }
+  
+  .table-pro tbody tr:hover {
+    background: rgba(16, 185, 129, 0.05);
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   SCORE DISPLAY - MATCHES
+   ────────────────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .score-display {
+    font-size: 3rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-display);
+  }
+  
+  @media (min-width: 768px) {
+    .score-display {
+      font-size: 4rem;
+    }
+  }
+  
+  .score-winning {
+    color: #a3e635;
+    text-shadow: 
+      0 0 10px rgba(163, 230, 53, 0.5),
+      0 0 20px rgba(163, 230, 53, 0.3);
+  }
+  
+  .score-losing {
+    color: #64748b;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   HERO SECTION
+   ────────────────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .hero-title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #f8fafc;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+  }
+  
+  @media (min-width: 640px) {
+    .hero-title {
+      font-size: 4rem;
+    }
+  }
+  
+  @media (min-width: 768px) {
+    .hero-title {
+      font-size: 5rem;
+    }
+  }
+  
+  @media (min-width: 1024px) {
+    .hero-title {
+      font-size: 6rem;
+    }
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   CTA SECTION - GREEN GRADIENT (COURT FLOOR)
+   ────────────────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .cta-court-gradient {
+    background: linear-gradient(
+      180deg,
+      rgba(16, 185, 129, 0.15) 0%,
+      rgba(5, 150, 105, 0.25) 50%,
+      rgba(4, 120, 87, 0.3) 100%
+    );
+    border-top: 1px solid rgba(16, 185, 129, 0.2);
+    border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   ANIMATION UTILITIES
+   ────────────────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 5px rgba(163, 230, 53, 0.2);
+    }
+    to {
+      box-shadow: 0 0 20px rgba(163, 230, 53, 0.4);
+    }
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   SKELETON LOADING
+   ────────────────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .skeleton-pro {
+    background: rgba(51, 65, 85, 0.5);
+    border-radius: 0.5rem;
+    animation: skeleton-pulse 2s ease-in-out infinite;
+  }
+  
+  @keyframes skeleton-pulse {
+    0%, 100% {
+      opacity: 0.5;
+    }
+    50% {
+      opacity: 0.8;
+    }
+  }
 }
